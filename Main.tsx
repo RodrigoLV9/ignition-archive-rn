@@ -1,20 +1,19 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-export default function Main(){
-    const insets = useSafeAreaInsets()
-    return(
-        <View style={[styles.container, {paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-            <StatusBar style="auto" />
-            <Text>Open up Main.tsx to start working on your app!</Text>
-        </View>
-    )
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Home from './src/screens/Home';
+
+const stylesTailwind = {
+  container: 'flex-1 bg-[#07080d]',
+};
+
+export default function Main() {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <View className={stylesTailwind.container} style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
+      <StatusBar style="light" />
+      <Home />
+    </View>
+  );
 }
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
