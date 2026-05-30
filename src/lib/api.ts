@@ -18,10 +18,17 @@ export type LaunchCore = {
 };
 
 export type LaunchResponse = {
+  name: string;
+  rocket: string;
   date_utc: string;
   upcoming: boolean;
   success: boolean | null;
   cores: LaunchCore[];
+};
+
+export type RocketResponse = {
+  id: string;
+  name: string;
 };
 
 export type HomeStats = {
@@ -35,6 +42,11 @@ export type HomeStats = {
 export type HomeData = {
   company: CompanyResponse;
   launches: LaunchResponse[];
+};
+
+export type LaunchesPageData = {
+  launches: LaunchResponse[];
+  rockets: RocketResponse[];
 };
 
 export async function fetchHomeData(signal: AbortSignal): Promise<HomeData> {
@@ -55,4 +67,26 @@ export async function fetchHomeData(signal: AbortSignal): Promise<HomeData> {
   const launches = (await launchesResponse.json()) as LaunchResponse[];
 
   return { company, launches };
+}
+
+export async function fetchLaunchesPageData(
+  signal: AbortSignal,
+): Promise<LaunchesPageData> {
+  const [launchesResponse, rocketsResponse] = await Promise.all([
+    fetch("https://api.spacexdata.com/v4/launches", { signal }),
+    fetch("https://api.spacexdata.com/v4/rockets", { signal }),
+  ]);
+
+  if (!launchesResponse.ok) {
+    throw new Error(`Launches request failed: ${launchesResponse.status}`);
+  }
+
+  if (!rocketsResponse.ok) {
+    throw new Error(`Rockets request failed: ${rocketsResponse.status}`);
+  }
+
+  const launches = (await launchesResponse.json()) as LaunchResponse[];
+  const rockets = (await rocketsResponse.json()) as RocketResponse[];
+
+  return { launches, rockets };
 }

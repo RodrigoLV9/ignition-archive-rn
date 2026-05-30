@@ -8,6 +8,20 @@ export function formatCompactNumber(value: number) {
   return `${value}`;
 }
 
+export function formatLaunchDate(dateUtc: string) {
+  const parsedDate = new Date(dateUtc);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return "Unknown date";
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(parsedDate);
+}
+
 export function buildStats(launches: LaunchResponse[]): HomeStats {
   const archivedLaunches = launches.filter((launch) => !launch.upcoming);
   const successfulLaunches = archivedLaunches.filter(
