@@ -29,6 +29,21 @@ export type LaunchResponse = {
 export type RocketResponse = {
   id: string;
   name: string;
+  active: boolean;
+  first_flight: string;
+  country: string;
+  company: string;
+  description: string;
+  success_rate_pct: number;
+  height: {
+    meters: number;
+    feet: number;
+  };
+  mass: {
+    kg: number;
+    lb: number;
+  };
+  flickr_images: string[];
 };
 
 export type HomeStats = {
@@ -89,4 +104,18 @@ export async function fetchLaunchesPageData(
   const rockets = (await rocketsResponse.json()) as RocketResponse[];
 
   return { launches, rockets };
+}
+
+export async function fetchRocketsData(
+  signal: AbortSignal,
+): Promise<RocketResponse[]> {
+  const rocketsResponse = await fetch("https://api.spacexdata.com/v4/rockets", {
+    signal,
+  });
+
+  if (!rocketsResponse.ok) {
+    throw new Error(`Rockets request failed: ${rocketsResponse.status}`);
+  }
+
+  return (await rocketsResponse.json()) as RocketResponse[];
 }

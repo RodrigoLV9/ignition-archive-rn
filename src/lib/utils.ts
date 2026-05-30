@@ -8,6 +8,10 @@ export function formatCompactNumber(value: number) {
   return `${value}`;
 }
 
+export function formatNumber(value: number) {
+  return new Intl.NumberFormat("en-US").format(value);
+}
+
 export function formatLaunchDate(dateUtc: string) {
   const parsedDate = new Date(dateUtc);
 
