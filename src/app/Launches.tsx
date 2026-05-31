@@ -7,7 +7,6 @@ import {
   View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import BottomNav from "../components/BottomNav";
 import FilterChips, {
   type LaunchFilter,
 } from "../components/launchesPage/FilterChips";
@@ -215,6 +214,7 @@ export default function Launches() {
                 missionName={launch.name}
                 rocketName={rocketName}
                 dateLabel={formatLaunchDate(launch.date_utc)}
+                id={launch.id}
                 status={
                   launch.success === true
                     ? "success"

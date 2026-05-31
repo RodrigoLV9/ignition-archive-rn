@@ -1,12 +1,13 @@
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import LaunchStatusBadge from "./LaunchStatusBadge";
-
+import { Link } from "expo-router";
 type LaunchCardProps = {
   initials: string;
   accentColor: string;
   missionName: string;
   rocketName: string;
   dateLabel: string;
+  id: string;
   status: "success" | "failed" | "upcoming";
 };
 
@@ -28,26 +29,28 @@ export default function LaunchCard({
   missionName,
   rocketName,
   dateLabel,
+  id,
   status,
 }: LaunchCardProps) {
   return (
-    <View className={stylesTailwind.card}>
-      <View className={stylesTailwind.row}>
-        <View
-          className={stylesTailwind.badge}
-          style={{ backgroundColor: accentColor }}
-        >
-          <Text className={stylesTailwind.badgeText}>{initials}</Text>
-        </View>
+    <Link href={`/${id}`} asChild>
+      <Pressable className={stylesTailwind.card}>
+        <View className={stylesTailwind.row}>
+          <View
+            className={stylesTailwind.badge}
+            style={{ backgroundColor: accentColor }}
+          >
+            <Text className={stylesTailwind.badgeText}>{initials}</Text>
+          </View>
 
-        <View className={stylesTailwind.body}>
-          <Text className={stylesTailwind.title}>{missionName}</Text>
-          <Text className={stylesTailwind.meta}>Rocket: {rocketName}</Text>
-          <Text className={stylesTailwind.date}>{dateLabel}</Text>
+          <View className={stylesTailwind.body}>
+            <Text className={stylesTailwind.title}>{missionName}</Text>
+            <Text className={stylesTailwind.meta}>Rocket: {rocketName}</Text>
+            <Text className={stylesTailwind.date}>{dateLabel}</Text>
+          </View>
+          <LaunchStatusBadge status={status} />
         </View>
-
-        <LaunchStatusBadge status={status} />
-      </View>
-    </View>
+      </Pressable>
+    </Link>
   );
 }

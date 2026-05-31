@@ -23,6 +23,7 @@ export type LaunchResponse = {
   date_utc: string;
   upcoming: boolean;
   success: boolean | null;
+  id: string;
   cores: LaunchCore[];
 };
 
